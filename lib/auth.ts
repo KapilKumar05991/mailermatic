@@ -83,10 +83,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
             if (account?.expires_at! < Date.now()) {
                 try {
-                    const newToken = await refreshAccessToken(token)
-                    token.access_token = newToken.access_token
-                    token.refresh_token = newToken.refresh_token
-                    token.expires_at = newToken.expires_at
+                    // const newToken = await refreshAccessToken(token)
+                    // token.access_token = newToken.access_token
+                    // token.refresh_token = newToken.refresh_token
+                    // token.expires_at = newToken.expires_at
                 } catch (error) {
                     token.error = "RefreshTokenError"
                     console.log(error)

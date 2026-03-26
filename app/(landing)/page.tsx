@@ -1,7 +1,8 @@
+import { Button } from "@/components/ui/button";
 
 
 export default async function Home() {
   return (
-    <div className="text-blue-500 text-3xl">Hello World</div>
+    <div><Button>Click</Button></div>
   );
 }
