@@ -2,6 +2,10 @@
 
 export default function Page() {
   return (
-   <div>Hello World</div>
+    <div className="px-4">
+      <h1 className="text-4xl">
+        Welcome to Dashboard
+      </h1>
+    </div>
   )
 }

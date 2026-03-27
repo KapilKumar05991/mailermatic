@@ -6,9 +6,6 @@ import { PrismaAdapter } from "@auth/prisma-adapter"
 
 export type ExtendUser = DefaultSession['user'] & {
     id: string
-    access_token: string
-    refresh_token: string
-    expires_at: number
 }
 
 declare module "next-auth" {
@@ -17,32 +14,7 @@ declare module "next-auth" {
     }
 }
 
-import { JWT } from "next-auth/jwt"
-import axios from "axios"
 
-declare module "next-auth/jwt" {
-    interface JWT {
-        access_token: string
-        refresh_token: string
-        expires_at: number
-        error?: "RefreshTokenError"
-    }
-}
-
-
-async function refreshAccessToken(token: JWT) {
-    try {
-        const res = await axios.post('https://oauth2.googleapis.com/token', {
-            client_id: process.env.AUTH_GOOGLE_ID,
-            client_secret: process.env.AUTH_GOOGLE_SECRET,
-            refresh_token: token.refresh_token,
-            grant_type: "refresh_token"
-        })
-        return res.data
-    } catch (error) {
-        throw error
-    }
-}
 
 export const scopes = [
     "https://www.googleapis.com/auth/gmail.readonly",
@@ -70,30 +42,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             //     jwtToken: token,
             //     jwtUser: user
             // })
-
-            const account = await prisma.account.findFirst({
-                where: {
-                    userId: token.sub!
-                }
-            })
-
-            token.access_token = account?.access_token!
-            token.refresh_token = account?.refresh_token!
-            token.expires_at = account?.expires_at!
-
-            if (account?.expires_at! < Date.now()) {
-                try {
-                    // const newToken = await refreshAccessToken(token)
-                    // token.access_token = newToken.access_token
-                    // token.refresh_token = newToken.refresh_token
-                    // token.expires_at = newToken.expires_at
-                } catch (error) {
-                    token.error = "RefreshTokenError"
-                    console.log(error)
-                    throw error
-                }
-
-            }
+            
             return token
         },
         async session({ session, token }) {
@@ -102,9 +51,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             //     sessionToken: token
             // })
             session.user.id = token.sub!
-            session.user.access_token = token.access_token
-            session.user.refresh_token = token.refresh_token
-            session.user.expires_at = token.expires_at
 
             return session
         }

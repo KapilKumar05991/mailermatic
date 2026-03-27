@@ -1,6 +1,12 @@
+import Footer from "@/components/layout/footer";
+import Navabar from "@/components/layout/navbar";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (
-        <main>{children}</main>
+        <>
+         <Navabar/>
+         <main>{children}</main>
+         <Footer/>
+        </>
     )
 }
