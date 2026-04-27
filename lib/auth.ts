@@ -14,8 +14,6 @@ declare module "next-auth" {
     }
 }
 
-
-
 export const scopes = [
     "https://www.googleapis.com/auth/gmail.readonly",
     "https://www.googleapis.com/auth/gmail.send",
@@ -51,7 +49,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             //     sessionToken: token
             // })
             session.user.id = token.sub!
-
             return session
         }
     },

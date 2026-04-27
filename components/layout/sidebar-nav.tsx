@@ -12,19 +12,30 @@ import {
     SidebarMenuSubButton,
     SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
-import { IconDashboard, IconSettings } from "@tabler/icons-react"
+import { IconChartArcs, IconDashboard, IconMailAi, IconSettings } from "@tabler/icons-react"
 import Link from "next/link"
+import { Button } from "../ui/button"
 
 const navItems = [
     {
         title: "Dashboard",
-        url: "/dashboard",
+        url: "/",
         icon: IconDashboard,
     },
     {
-        title: "Settings",
-        url: "/settings",
+        title: "Campaigns",
+        url: "/campaigns",
+        icon: IconMailAi,
+    },
+    {
+        title: "Automations",
+        url: "/automations",
         icon: IconSettings,
+    },
+    {
+        title: "Analytics",
+        url: "/analytics",
+        icon: IconChartArcs,
     },
 ]
 
@@ -38,7 +49,7 @@ export function SidebarNav() {
                     <SidebarMenuItem key={index}>
                         <SidebarMenuButton tooltip={item.title}>
                             {item.icon && <item.icon />}
-                            <Link href='/dashboard' >{item.title}</Link>
+                            <Link href={`/dashboard${item.url}`} >{item.title}</Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
 

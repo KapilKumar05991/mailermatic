@@ -1,11 +1,17 @@
+import Topbar from "@/components/dashboard/topbar";
+// import { getProfile } from "@/app/actions/gmail/action";
 
 
-export default function Page() {
+
+
+export default async function Page() {
+  
+  // const profile = await getProfile()
+  // console.log(profile)
   return (
-    <div className="px-4">
-      <h1 className="text-4xl">
-        Welcome to Dashboard
-      </h1>
-    </div>
+   <section className="w-full">
+    <Topbar title="Dashboard" description="Welcome to your dashboard"/>
+    {/* {JSON.stringify(profile)} */}
+   </section>
   )
 }

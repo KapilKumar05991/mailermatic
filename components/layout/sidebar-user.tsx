@@ -30,6 +30,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { useSession } from "next-auth/react"
+import { logout } from "@/app/actions/auth/login"
 
 export function SidebarUser() {
   const { isMobile } = useSidebar()
@@ -95,7 +96,7 @@ export function SidebarUser() {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={logout}>
               <LogOut />
               Log out
             </DropdownMenuItem>

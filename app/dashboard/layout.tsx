@@ -6,11 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (
         <TooltipProvider>
-
             <SidebarProvider>
                 <AppSidebar />
-                <main>
-                    <SidebarTrigger />
+                <main className="w-screen">
                     <SidebarInset>{children}</SidebarInset>
                 </main>
             </SidebarProvider>

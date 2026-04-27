@@ -1,0 +1,1 @@
+export const content = `<p>Write Your Message Here ... </p>`
